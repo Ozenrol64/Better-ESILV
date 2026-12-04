@@ -1,0 +1,4 @@
+body {
+  outline: 4px solid magenta;
+  outline-offset: -4px;
+}
