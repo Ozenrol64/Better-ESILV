@@ -1,0 +1,23 @@
+{
+  "name": "better-esilv",
+  "version": "1.0.0",
+  "description": "Projet étudiant indépendant de DVHE et de ses associés.",
+  "private": true,
+  "license": "MIT",
+  "author": "ozenrol",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://forgejo.lorenzothuilliez.tech/ozenrol/ESILV-notes.git"
+  },
+  "scripts": {
+    "build": "npm run typecheck && node build.mjs",
+    "dev": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.9",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}
