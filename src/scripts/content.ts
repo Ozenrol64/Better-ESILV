@@ -65,13 +65,25 @@ async function main(): Promise<void> {
         .join(" ");
 
       if (!titre) continue;
+      titre += " : ";
 
       if (matieres) {
-        const matieresTexte = Array.from(matieres.querySelectorAll(".publication.badge.badge-info"))
-          .map(matiere => matiere.textContent?.trim() ?? "")
-          .filter(texte => texte.length > 0)
-          .join(", ");
-        titre += ` (${matieresTexte})`;
+        const titresMatieres = matieres.querySelectorAll(":scope > .dd-module");
+        for (const matiere of titresMatieres) {
+          const enteteMatiere = matiere.querySelector(":scope > .dd-handle");
+          if (!enteteMatiere) continue;
+
+          const titreMatiere = Array.from(enteteMatiere.childNodes)
+            .filter(node => node.nodeType === Node.TEXT_NODE)
+            .map(node => node.textContent?.trim() ?? "")
+            .filter(texte => texte.length > 0)
+            .join(" ");
+
+          if (titreMatiere) {
+            const nomMatiere = titreMatiere.trim().replace(/^\S+\s+/, "");
+            titre += `${nomMatiere} ; `;
+          }
+        }
       }
       const ligne = document.createElement("li");
       ligne.textContent = titre;
