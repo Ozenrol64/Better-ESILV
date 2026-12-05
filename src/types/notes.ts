@@ -1,8 +1,9 @@
-export type Note = {
+export type Evaluation = {
     code: string;
     nom: string;
     grade: number | null;
     moyennePromo: number | null;
+    bareme: number | null;
 };
 
 export type Matiere = {
@@ -10,7 +11,7 @@ export type Matiere = {
     nom: string;
     moyenne: number | null;
     moyennePromo: number | null;
-    notes: Note[];
+    evaluations: Evaluation[];
 };
 
 export type Unite = {
