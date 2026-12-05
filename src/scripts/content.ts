@@ -50,25 +50,41 @@ async function main(): Promise<void> {
 
   try {
     const pageNotes = await lirePagePortail("/?my=marks");
-    const element = pageNotes.querySelector(".dd-handle");
+    const unites = pageNotes.querySelectorAll(".dd-unite-student");
+    const liste = document.createElement("ol");
 
-    if (!element) {
-      statut.textContent = "Aucun élément trouvé.";
+    for (const unite of unites) {
+      const entete = unite.querySelector(":scope > .dd-handle");
+      const matieres = unite.querySelector(":scope > .dd-list");
+      if (!entete) continue;
+
+      let titre = Array.from(entete.childNodes)
+        .filter(node => node.nodeType === Node.TEXT_NODE)
+        .map(node => node.textContent?.trim() ?? "")
+        .filter(texte => texte.length > 0)
+        .join(" ");
+
+      if (!titre) continue;
+
+      if (matieres) {
+        const matieresTexte = Array.from(matieres.querySelectorAll(".publication.badge.badge-info"))
+          .map(matiere => matiere.textContent?.trim() ?? "")
+          .filter(texte => texte.length > 0)
+          .join(", ");
+        titre += ` (${matieresTexte})`;
+      }
+      const ligne = document.createElement("li");
+      ligne.textContent = titre;
+      liste.append(ligne);
+    }
+
+    if (!liste.childElementCount) {
+      statut.textContent = "Aucun titre d’unité trouvé.";
       return;
     }
 
-    const brut = document.createElement("pre");
-    brut.style.whiteSpace = "pre-wrap";
-    element.childNodes.forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) {
-        const text = child.textContent?.trim();
-        if (text) {
-          brut.append(`${text}\n`);
-        }
-      }
-    });
-
-    panel.append(brut);
+    statut.textContent = `${liste.childElementCount} unité(s) affichée(s).`;
+    panel.append(liste);
   } catch (error) {
     statut.textContent = "Impossible de charger la page des notes.";
     console.error("[Better ESILV] Chargement des notes", error);
