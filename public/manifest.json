@@ -20,6 +20,9 @@
       "js": [
         "scripts/content.js"
       ],
+      "css": [
+        "styles/portal-panel.css"
+      ],
       "run_at": "document_idle"
     }
   ],
